@@ -55,6 +55,8 @@ jobs:
           context: .
           file: "Dockerfile"
           push: true
+          labels: |
+            org.opencontainers.image.revision=${{ github.event.pull_request.head.sha || github.sha }}
           tags: |
             ${{env.TAG_DB_DH}}:${{steps.extract_branch.outputs.CI_BRANCH}}
             ghcr.io/${{env.TAG_DB_GHCR}}:${{steps.extract_branch.outputs.CI_BRANCH}}
@@ -66,6 +68,8 @@ jobs:
           context: .
           file: "Dockerfile"
           push: true
+          labels: |
+            org.opencontainers.image.revision=${{ github.event.pull_request.head.sha || github.sha }}
           tags: |
             ${{env.TAG_DB_DH}}:latest
             ${{env.TAG_DB_DH}}:${{steps.extract_branch.outputs.CI_BRANCH}}
@@ -79,6 +83,8 @@ jobs:
           context: migrations
           file: "./migrations/Dockerfile"
           load: true
+          labels: |
+            org.opencontainers.image.revision=${{ github.event.pull_request.head.sha || github.sha }}
           tags: |
             ${{env.TAG_MIGRATION_DH}}:${{steps.extract_branch.outputs.CI_BRANCH}}
             ghcr.io/${{env.TAG_MIGRATION_GHCR}}:${{steps.extract_branch.outputs.CI_BRANCH}}
@@ -90,6 +96,8 @@ jobs:
           context: migrations
           file: "./migrations/Dockerfile"
           load: true
+          labels: |
+            org.opencontainers.image.revision=${{ github.event.pull_request.head.sha || github.sha }}
           tags: |
             ${{env.TAG_MIGRATION_DH}}:latest
             ${{env.TAG_MIGRATION_DH}}:${{steps.extract_branch.outputs.CI_BRANCH}}
@@ -110,6 +118,8 @@ jobs:
           context: migrations
           file: "./migrations/Dockerfile"
           push: true
+          labels: |
+            org.opencontainers.image.revision=${{ github.event.pull_request.head.sha || github.sha }}
           tags: |
             ${{env.TAG_MIGRATION_DH}}:${{steps.extract_branch.outputs.CI_BRANCH}}
             ghcr.io/${{env.TAG_MIGRATION_GHCR}}:${{steps.extract_branch.outputs.CI_BRANCH}}
@@ -121,6 +131,8 @@ jobs:
           context: migrations
           file: "./migrations/Dockerfile"
           push: true
+          labels: |
+            org.opencontainers.image.revision=${{ github.event.pull_request.head.sha || github.sha }}
           tags: |
             ${{env.TAG_MIGRATION_DH}}:latest
             ${{env.TAG_MIGRATION_DH}}:${{steps.extract_branch.outputs.CI_BRANCH}}
